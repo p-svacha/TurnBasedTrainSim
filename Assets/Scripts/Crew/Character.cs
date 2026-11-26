@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class Character : MonoBehaviour
 {
+    public string Name { get; private set; }
+
     // Simulation
     public Job Job;
 
@@ -11,6 +13,11 @@ public class Character : MonoBehaviour
     public Tile CurrentTile;
     private GameObject SelectionIndicator;
     private const float SELECTION_INDICATOR_Y_OFFSET = 1.6f;
+
+    public void Init(string name)
+    {
+        Name = name;
+    }
 
     public void TeleportOnTile(Tile tile, Direction faceDirection)
     {

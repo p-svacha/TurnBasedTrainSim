@@ -15,17 +15,17 @@ public class Crew : MonoBehaviour
 
     public void CreateStarterCrew()
     {
-        for(int i = 0; i < 3; i++)
-        {
-            AddCharacterToCrew();
-        }
+        AddCharacterToCrew("Ava");
+        AddCharacterToCrew("Juno");
+        AddCharacterToCrew("Luna");
     }
 
-    public void AddCharacterToCrew()
+    public void AddCharacterToCrew(string name)
     {
         GameObject characterObject = Instantiate(ResourceManager.LoadPrefab("Prefabs/Characters/Human"), transform);
         characterObject.layer = WorldManager.Layer_Crew;
         Character character = characterObject.AddComponent<Character>();
+        character.Init(name);
         character.TeleportOnTile(Train.GetRandomEmptyTile(), HelperFunctions.GetRandomDirection4());
         Characters.Add(character);
     }
